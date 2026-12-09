@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ticketbot"
+version = "0.1.0"
+description = "Small, rerunnable, config-driven CLI for support ticket classification, drafting, validation, evaluation, and cost reporting."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+xlsx = ["openpyxl>=3.1"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+ticketbot = "ticketbot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ticketbot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
